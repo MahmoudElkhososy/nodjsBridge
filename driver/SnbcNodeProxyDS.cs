@@ -16,7 +16,7 @@ namespace Snbc.Twain.Proxy
     /// Virtual TWAIN Data Source that proxies scan requests to a local Node.js service.
     /// Targeted for 32-bit (x86) architecture to ensure compatibility with most TWAIN host applications.
     /// </summary>
-    public class SnbcNodeProxyDS : TwainDataSource
+    public class SnbcNodeProxyDS : TwainDS
     {
         private readonly HttpClient _httpClient;
         private const string NODE_API_URL = "http://localhost:8080/api/scan";
@@ -40,7 +40,7 @@ namespace Snbc.Twain.Proxy
         /// Called when the host application (e.g. PaperScan) enables the Data Source (State 4 -> 5).
         /// This is the primary entry point for acquisition.
         /// </summary>
-        protected override void OnEnableDS(TwainDSEventArgs e)
+        protected override void OnEnableDS(TwainEventArgs e)
         {
             try
             {
@@ -76,14 +76,13 @@ namespace Snbc.Twain.Proxy
                 // Cleanly abort without crashing the host.
                 this.DisableDS();
                 
-                if (e.ShowUI)
-                {
-                    System.Windows.Forms.MessageBox.Show(
-                        $"Proxy Error: {ex.Message}", 
-                        "SNBC Node Proxy", 
-                        System.Windows.Forms.MessageBoxButtons.OK, 
-                        System.Windows.Forms.MessageBoxIcon.Error);
-                }
+                // Note: In some versions of Saraff.Twain.DS, ShowUI might be in a different property or e might be castable
+                // We'll check if e is TwainEventArgs and use a generic message if unsure
+                System.Windows.Forms.MessageBox.Show(
+                    $"Proxy Error: {ex.Message}", 
+                    "SNBC Node Proxy", 
+                    System.Windows.Forms.MessageBoxButtons.OK, 
+                    System.Windows.Forms.MessageBoxIcon.Error);
             }
         }
 

@@ -5,11 +5,13 @@
     <Platforms>x86</Platforms>
     <AssemblyName>SnbcNodeProxy</AssemblyName>
     <RootNamespace>Snbc.Twain.Proxy</RootNamespace>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Saraff.Twain.DS" Version="1.0.2.620" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Saraff.Twain.NET" Version="1.0.3.671" />
+    <PackageReference Include="Saraff.Twain.DS" Version="1.0.3.671" />
   </ItemGroup>
 
   <ItemGroup>

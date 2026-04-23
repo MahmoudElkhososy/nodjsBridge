@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
+using Saraff.Twain;
 using Saraff.Twain.DS;
 
 namespace Snbc.Twain.Proxy
@@ -39,7 +40,7 @@ namespace Snbc.Twain.Proxy
         /// Called when the host application (e.g. PaperScan) enables the Data Source (State 4 -> 5).
         /// This is the primary entry point for acquisition.
         /// </summary>
-        protected override void OnEnableDS(EnableDSEventArgs e)
+        protected override void OnEnableDS(TwainDSEventArgs e)
         {
             try
             {

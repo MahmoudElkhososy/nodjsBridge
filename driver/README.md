@@ -17,6 +17,7 @@ It acts as a synchronous proxy between a TWAIN host application (like PaperScan)
 - **Platform:** You **MUST** compile for `x86` (32-bit). Most TWAIN host applications are 32-bit and will only see 32-bit Data Sources.
 - **Dependencies:** 
   - `Saraff.Twain.DS`
+  - `Saraff.Twain.NET`
   - `Newtonsoft.Json`
 
 ## Installation / Registration

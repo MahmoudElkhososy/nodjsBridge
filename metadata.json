@@ -1,0 +1,6 @@
+{
+  "name": "SNBC TWAIN Proxy",
+  "description": "A Virtual TWAIN Data Source proxy that relays scan requests to a local Node.js API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
